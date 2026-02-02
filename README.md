@@ -1,576 +1,272 @@
 # 🌳 Parks Social Network - MVP
 
-Red social de parques infantiles que permite a las familias descubrir, compartir y evaluar parques en todo el mundo.
+A social network for children's playgrounds that allows families to discover, share, and rate parks worldwide.
 
-**🌍 Soporta Español e Inglés** | **🔐 Autenticación por Email** | **✅ 30 Tests Automatizados**
+**🌍 Supports Spanish & English** | **🔐 Email Authentication** | **✅ 30 Automated Tests**
 
-> 📘 **[Ver Documento de Diseño Técnico Completo](./DESIGN.md)** - Arquitectura, modelos de datos, API detallada, decisiones de diseño y más.
+> 📘 **[View Full Technical Design Document](./DESIGN.md)** - Architecture, data models, detailed API, design decisions, and more.
 
-## 📋 Características Principales
+## 🚀 Concept & Key Functionalities
 
-### 🔐 Autenticación Simple
-Parks Social Network implementa un sistema de autenticación simplificado ideal para MVPs:
+Parks Social Network is designed to help parents and caregivers find the perfect play spaces for children, leveraging community knowledge and precise location data.
 
-- **Login por email**: Acceso rápido sin contraseña - perfecto para reducir fricción de entrada
-- **Sistema de tokens**: Autenticación segura con tokens UUID
-- **Verificación de tokens**: Validación automática en cada sesión
-- **Protección de rutas**: Solo usuarios autenticados pueden añadir/modificar contenido
-- **Persistencia**: Sesión guardada en localStorage del navegador
-- **Logout seguro**: Invalidación de tokens en el servidor
+### 🔍 Park Discovery
+Multiple ways to find the ideal park for your children:
 
-**Flujo de autenticación:**
-```
-1. Usuario ingresa email → 2. Backend genera token único → 3. Token guardado en cliente
-→ 4. Requests incluyen token en header → 5. Middleware valida token
-```
+#### Proximity Search
+- **GPS Geolocation**: Find nearby parks based on your current location.
+- **Configurable Radius**: Search within a 1-50 km radius.
+- **Calculated Distance**: See the exact distance to each park.
+- **Automatic Sorting**: Nearest parks appear first.
 
-### 🌍 Internacionalización (i18n)
-Sistema completo de traducción con soporte multiidioma:
+#### Text Search
+- **Global Search**: Look for parks in any city worldwide.
+- **Indexed Fields**: Search by name, address, or city.
+- **Partial Search**: You don't need the full name to find a match.
+- **Case-Insensitive**: "madrid" = "Madrid" = "MADRID".
 
-- **Español e Inglés**: 100+ traducciones en ambos idiomas
-- **Cambio de idioma**: Selector de idioma en tiempo real sin recargar
-- **Detección automática**: Detecta el idioma del navegador al primer acceso
-- **Persistencia**: Idioma seleccionado guardado en localStorage
-- **Extensible**: Arquitectura preparada para añadir más idiomas (FR, DE, PT, etc.)
-- **Cobertura completa**: UI, mensajes de error, validaciones, todo traducido
+#### Advanced Filters
+- **By Elements**: Swings, slides, sandbox, zipline, climbing structures, baby area, etc.
+- **By Amenities**: Restrooms, parking, water fountain, accessibility, fencing, nearby cafes.
+- **By Rating**: Filter by minimum rating (1-5 stars).
+- **By Policies**: Dogs allowed, skating/bike areas.
+- **Combinable**: Apply multiple filters simultaneously.
+- **Persistent**: Filters remain active when switching between list and map views.
 
-**Idiomas disponibles:**
-- 🇪🇸 Español (por defecto)
-- 🇬🇧 English
+### 📝 Detailed Park Information
+Each park includes exhaustive information to help you make informed decisions:
 
-### 🔍 Descubrimiento de Parques
-Múltiples formas de descubrir parques perfectos para tus hijos:
+#### Play Elements
+- ✅ Swings
+- ✅ Slides
+- ✅ Sandbox
+- ✅ Water play
+- ✅ Climbing structure
+- ✅ Zipline
+- ✅ Seesaw
+- ✅ Baby area
+- ✅ Picnic tables
+- ✅ **Custom Elements**: Users can add unique elements (e.g., climbing wall, skate track).
 
-#### Búsqueda por Proximidad
-- **Geolocalización GPS**: Encuentra parques cercanos usando tu ubicación actual
-- **Radio configurable**: Busca en un radio de 1-50 km
-- **Distancia calculada**: Ve la distancia exacta a cada parque
-- **Ordenamiento automático**: Parques más cercanos aparecen primero
+#### Amenities & Comfort
+- 🚰 Drinking water fountain
+- 🚻 Public restrooms
+- 🅿️ Available parking
+- ♿ Wheelchair accessible
+- 🔐 Fenced (safe for toddlers)
+- ☕ Bar/cafe nearby
+- 👀 Bar/cafe with a view of the play area
+- 🛒 Supermarket nearby
 
-#### Búsqueda por Texto
-- **Búsqueda global**: Busca parques en cualquier ciudad del mundo
-- **Campos indexados**: Busca por nombre, dirección o ciudad
-- **Búsqueda parcial**: No necesitas el nombre completo
-- **Sin case-sensitive**: "madrid" = "Madrid" = "MADRID"
+#### Conditions & Characteristics
+- **Surface**: Rubber, sand, grass, mixed.
+- **Status**: Excellent, good, fair, needs maintenance.
+- **Hours**: 24/7 or specific schedule.
+- **Recommended Age**: Appropriate age range.
+- **Policies**: Dogs allowed/prohibited, skates/bikes allowed.
 
-#### Visualización
-- **Vista Lista**: Tarjetas con información resumida y fotos
-- **Vista Mapa**: Mapa interactivo con Leaflet.js y OpenStreetMap
-- **Marcadores personalizados**: Iconos verdes para parques, azul para tu ubicación
-- **Popups informativos**: Click en marcador muestra info básica
-- **Auto-zoom**: Mapa se ajusta automáticamente para mostrar todos los resultados
+#### Precise Geolocation
+- Exact GPS coordinates.
+- Full address.
+- City and country.
+- Map integration.
 
-#### Filtros Avanzados
-- **Por elementos**: Columpios, toboganes, arenero, tirolina, estructuras de escalada, zona bebés, etc.
-- **Por servicios**: Baños, parking, fuente de agua, accesibilidad, vallado, cafés cercanos
-- **Por valoración**: Filtra por valoración mínima (1-5 estrellas)
-- **Por políticas**: Perros permitidos, zona de patinaje/bicicletas
-- **Combinables**: Aplica múltiples filtros simultáneamente
-- **Persistentes**: Filtros se mantienen al cambiar entre vista lista/mapa
+### 👥 Collaborative Social Network
+Full social features for the community:
 
-### 📝 Información Detallada de Parques
-Cada parque contiene información exhaustiva para tomar decisiones informadas:
+#### Rating System
+- **5-Star Scale**: Standard and familiar rating system.
+- **Dynamic Average**: Automatically calculated with each new rating.
+- **Rating Counter**: Shows how many people have rated the park.
+- **One Rating per Session**: Prevents spam.
+- **Real-time Updates**: Changes reflected immediately.
 
-#### Elementos de Juego
-- ✅ Columpios (swings)
-- ✅ Toboganes (slides)
-- ✅ Arenero (sandbox)
-- ✅ Zona de agua (water play)
-- ✅ Estructura de escalada (climbing structure)
-- ✅ Tirolina (zipline)
-- ✅ Balancines (seesaw)
-- ✅ Zona para bebés (baby area)
-- ✅ Mesas de picnic (picnic tables)
-- ✅ **Elementos personalizados**: Los usuarios pueden añadir elementos únicos (ej: rocódromo, pista de skate)
+#### Comment System
+- **Unlimited Comments**: No restrictions per park.
+- **Identified Author**: User's name is visible.
+- **Timestamps**: Relative dates ("2 days ago", "Today", "Yesterday").
+- **Editing**: Users can edit their own comments.
+- **Deletion**: Users can delete their own comments.
+- **Sorting**: Newest first.
 
-#### Servicios y Comodidades
-- 🚰 Fuente de agua potable
-- 🚻 Baños públicos
-- 🅿️ Parking disponible
-- ♿ Accesible para sillas de ruedas
-- 🔐 Vallado (seguro para niños pequeños)
-- ☕ Bar/café cerca
-- 👀 Bar/café con vista a la zona de juegos
-- 🛒 Supermercado cerca
+#### "Like" System
+- **Likes on Comments**: Upvote helpful comments.
+- **Unlike**: Remove your like if you change your mind.
+- **Visible Counter**: Number of likes displayed.
+- **Social Proof**: Highlights the most useful comments.
 
-#### Condiciones y Características
-- **Superficie**: Caucho, arena, césped, mixto
-- **Estado**: Excelente, bueno, regular, necesita mantenimiento
-- **Horarios**: 24/7 o horario específico
-- **Edad recomendada**: Rango de edades apropiado
-- **Políticas**: Perros permitidos/prohibidos, patines/bicicletas permitidos
+#### Collaborative Photo Gallery
+- **Main Photo**: Featured image of the park.
+- **Gallery**: Multiple additional photos.
+- **API Uploads**: Supports multipart/form-data.
+- **Supported Formats**: JPEG, PNG, GIF, WebP.
+- **Size Limit**: 5MB per image.
+- **Organized Storage**: Sorted by park for easy management.
 
-#### Geolocalización Precisa
-- Coordenadas GPS exactas
-- Dirección completa
-- Ciudad y país
-- Integración con mapas
+#### Park Contribution
+- **Full Form**: All fields available for new entries.
+- **Selection Map**: Click or drag a marker for exact location.
+- **Automatic Location**: Option to use your current GPS position.
+- **Data Validation**: Required fields and formats are verified.
+- **Immediate Confirmation**: Park is visible instantly after creation.
+- **Attribution**: Creator's email is saved (not shown publicly).
 
-### 👥 Red Social Colaborativa
-Funcionalidades completas de red social para la comunidad:
+## 🎯 Use Cases
 
-#### Sistema de Valoraciones
-- **Escala de 5 estrellas**: Sistema estándar y familiar
-- **Promedio dinámico**: Calculado automáticamente con cada nueva valoración
-- **Contador de valoraciones**: Muestra cuántas personas han valorado
-- **Una valoración por sesión**: Previene spam
-- **Actualización en tiempo real**: Cambios reflejados inmediatamente
+### As a Parent
+1. I open the app and search for "parks near me".
+2. I see a list sorted by distance.
+3. I filter for "with sandbox" and "restrooms available".
+4. I select the nearest park.
+5. I read comments from other parents.
+6. I see it has a water fountain and a shaded area.
+7. I decide to go and later leave my own rating.
 
-#### Sistema de Comentarios
-- **Comentarios ilimitados**: Sin restricciones por parque
-- **Autor identificado**: Nombre del usuario visible
-- **Timestamps**: Fechas relativas ("Hace 2 días", "Hoy", "Ayer")
-- **Edición**: Los usuarios pueden editar sus propios comentarios
-- **Eliminación**: Los usuarios pueden borrar sus comentarios
-- **Ordenamiento**: Más recientes primero
+### As a City Visitor
+1. I search for "parks in Barcelona".
+2. I switch to the map view.
+3. I explore different areas.
+4. I read ratings and comments.
+5. I find one with 4.8 stars near my hotel.
+6. I see it allows dogs (important for me).
+7. I mark it as a favorite (future feature).
 
-#### Sistema de "Me Gusta"
-- **Likes en comentarios**: Da "me gusta" a comentarios útiles
-- **Unlike**: Quita el "me gusta" si cambias de opinión
-- **Contador visible**: Número de likes mostrado
-- **Social proof**: Comentarios más útiles destacan
+### As a Contributor
+1. I discover a new park not yet in the app.
+2. I click "Add Park".
+3. I take a photo.
+4. I fill out the form with all details.
+5. I check the elements it has.
+6. I indicate it has parking and a water fountain.
+7. I submit, and the park is added immediately.
 
-#### Galería de Fotos Colaborativa
-- **Foto principal**: Imagen destacada del parque
-- **Galería**: Múltiples fotos adicionales
-- **Subida desde API**: Formato multipart/form-data
-- **Formatos soportados**: JPEG, PNG, GIF, WebP
-- **Límite de tamaño**: 5MB por imagen
-- **Almacenamiento organizado**: Por parque, fácil de gestionar
+## 🎨 User Interface & Design
 
-#### Contribución de Parques
-- **Formulario completo**: Todos los campos disponibles
-- **Mapa de selección**: Click o arrastrar marcador para ubicación exacta
-- **Ubicación automática**: Opción de usar tu ubicación actual
-- **Validación de datos**: Campos requeridos y formatos verificados
-- **Confirmación inmediata**: Parque visible instantáneamente después de crear
-- **Atribución**: Email del creador guardado (no mostrado públicamente)
+### List View
+Displays all parks in cards featuring:
+- Main photo or placeholder.
+- Name and rating.
+- Location.
+- Distance (if geolocation is active).
+- Highlighted elements.
 
-## 🏗️ Arquitectura
+### Map View
+Interactive map featuring:
+- Markers for each park.
+- Popup with basic info.
+- Button to view details.
+- User location marker.
+- **Auto-zoom**: The map adjusts automatically to show all results.
 
-> 📘 **Ver arquitectura detallada en [DESIGN.md](./DESIGN.md#arquitectura-del-sistema)**
+### Responsive Design
+The application is optimized for:
+- 📱 Mobile (320px - 767px)
+- 📱 Tablet (768px - 1023px)
+- 💻 Desktop (1024px+)
+
+## 🏗️ Technical Architecture
+
+> 📘 **See detailed architecture in [DESIGN.md](./DESIGN.md#system-architecture)**
 
 ### Backend (Node.js + Express)
-**Stack tecnológico:**
-- **Express 4.x**: Framework web minimalista y robusto
-- **Multer**: Gestión profesional de subida de archivos multipart
-- **Geolib**: Cálculos geográficos precisos (distancias, radios)
-- **UUID**: Generación de IDs únicos y tokens seguros
-- **CORS**: Habilitado para desarrollo cross-origin
-- **Jest + Supertest**: Testing automatizado con 30+ tests
+- **RESTful API**: Complete with all HTTP methods.
+- **Authentication**: Custom middleware for token validation.
+- **File-based System**: JSON storage (no database required - perfect for MVP).
+- **Geolib**: Precise geographic calculations.
+- **Testing**: 30+ automated tests using Jest and Supertest.
 
-**Características:**
-- ✅ API RESTful completa con todos los métodos HTTP
-- ✅ Middleware de autenticación personalizado
-- ✅ Sistema de archivos JSON (sin base de datos - perfecto para MVP)
-- ✅ Manejo robusto de errores
-- ✅ Validación de datos de entrada
-- ✅ Estructura modular (routes, middleware, utils)
-- ✅ Logging de operaciones
+### Frontend (Vanilla JavaScript ES6+)
+- **No Heavy Frameworks**: Fast loading, zero build time.
+- **Modular Components**: Clean and maintainable structure.
+- **State Management**: Centralized global state.
+- **Leaflet.js**: Interactive maps with OpenStreetMap.
 
-**Endpoints principales:**
-```
-POST   /api/auth/login          - Login/registro
-GET    /api/auth/verify         - Verificar token
-GET    /api/parks               - Listar parques (con filtros)
-POST   /api/parks               - Crear parque 🔒
-GET    /api/parks/:id           - Detalle de parque
-PUT    /api/parks/:id           - Actualizar parque 🔒
-DELETE /api/parks/:id           - Eliminar parque 🔒
-POST   /api/parks/:id/rate      - Valorar parque 🔒
-GET    /api/comments/:parkId    - Comentarios de parque
-POST   /api/comments/:parkId    - Añadir comentario 🔒
-POST   /api/photos/:parkId/main - Subir foto principal 🔒
-```
-🔒 = Requiere autenticación
+### Data Structure
+- **/data**: Master index, users, and park/comment JSON files.
+- **/photos**: Organized by park ID.
+*Advantages:* Zero configuration, easy inspection, simple backups, and easy future migration to MongoDB/PostgreSQL.
 
-### Frontend (JavaScript Vanilla ES6+)
-**Stack tecnológico:**
-- **HTML5**: Estructura semántica y accesible
-- **CSS3**: Grid, Flexbox, Custom Properties, Animations
-- **JavaScript ES6+**: Módulos, async/await, arrow functions, destructuring
-- **Leaflet.js**: Mapas interactivos con OpenStreetMap
-- **Fetch API**: Comunicación HTTP moderna
-- **LocalStorage API**: Persistencia del lado del cliente
+## 🚀 Getting Started
 
-**Características:**
-- ✅ Sin frameworks pesados (carga rápida, 0 build time)
-- ✅ Diseño responsive mobile-first
-- ✅ Sistema de componentes modular
-- ✅ Gestión de estado global centralizada
-- ✅ Manejo de eventos eficiente
-- ✅ Sistema i18n personalizado (ES/EN)
-- ✅ UX moderna con animaciones y transiciones
+### Prerequisites
+- Node.js 14+ installed.
+- npm or yarn.
 
-**Componentes principales:**
-- `app.js`: Controlador principal y estado global
-- `api.js`: Cliente HTTP con gestión de autenticación
-- `i18n.js`: Sistema de internacionalización
-- `parkCard.js`: Componente de tarjeta de parque
-- `parkDetail.js`: Componente de detalle completo
-- `map.js`: Integración con Leaflet
+### Installation
+1. **Clone the repo**
+2. **Backend Setup**: `cd backend && npm install && npm start` (Runs on port 3001)
+3. **Frontend Setup**: `cd frontend && npm install && npm start` (Runs on port 3000)
 
-### Estructura de Datos
-```
-/data
-  ├── index.json              → Índice maestro (lista de IDs, lastId)
-  ├── users.json              → Usuarios y tokens de autenticación
-  ├── /parks                  → Archivos JSON de parques
-  │   ├── park_001.json       → Datos completos del parque
-  │   ├── park_002.json
-  │   └── ...
-  ├── /comments               → Archivos JSON de comentarios
-  │   ├── park_001_comments.json
-  │   └── ...
-  └── /photos                 → Imágenes organizadas por parque
-      ├── /park_001
-      │   ├── main.jpg        → Foto principal
-      │   ├── gallery_1.jpg   → Galería
-      │   └── gallery_2.jpg
-      └── ...
-```
+### First Access
+Upon first opening the app, you will see a login modal. Enter your email to begin. The system will:
+- Automatically generate an authentication token.
+- Require no password.
+- Save your session in localStorage.
 
-**Ventajas del sistema de archivos:**
-- ✅ Cero configuración (no instalar DB)
-- ✅ Inspección fácil (abrir archivos y ver datos)
-- ✅ Backups simples (copiar carpeta)
-- ✅ Perfecto para MVP y demos
-- ✅ Fácil migración futura a MongoDB/PostgreSQL
+## 🔐 Advanced Features
 
-**Ver modelos de datos completos en [DESIGN.md](./DESIGN.md#modelos-de-datos)**
+### Simple Authentication
+Parks Social Network implements a simplified authentication system ideal for MVPs:
+- **Email Login**: Quick access without passwords - perfect for reducing friction.
+- **Token System**: Secure authentication using UUID tokens.
+- **Route Protection**: Only authenticated users can add or modify content.
+- **Persistence**: Session saved in the browser's localStorage.
+- **Secure Logout**: Token invalidation on the server.
 
-## 🚀 Instalación y Uso
+### 🌍 Internationalization (i18n)
+Full translation system with multi-language support:
+- **English & Spanish**: 100+ translations in both languages.
+- **Language Toggle**: Real-time language switcher without reloading.
+- **Auto-detection**: Detects browser language on first access.
+- **Coverage**: UI, error messages, and validations are all translated.
 
-### Requisitos Previos
-- Node.js 14+ instalado
-- npm o yarn
+## 🧪 Development & Testing
 
-### 1. Clonar el Repositorio
-```bash
-cd app_park
-```
-
-### 2. Instalar Dependencias del Backend
-```bash
-cd backend
-npm install
-```
-
-### 3. Iniciar el Backend
-```bash
-# Modo producción
-npm start
-
-# Modo desarrollo (con auto-reload usando nodemon)
-npm run dev
-```
-
-El backend se ejecutará en `http://localhost:3001`
-
-### 4. Instalar Dependencias del Frontend
-```bash
-cd ../frontend
-npm install
-```
-
-### 5. Iniciar el Frontend
-```bash
-# Abre automáticamente el navegador
-npm start
-
-# Modo desarrollo (sin abrir navegador)
-npm run dev
-```
-
-El frontend se ejecutará en `http://localhost:3000`
-
-### 6. Primer Acceso
-Al abrir la aplicación por primera vez, verás el modal de login. Ingresa tu email para comenzar. El sistema:
-- Genera automáticamente un token de autenticación
-- No requiere contraseña
-- Guarda tu sesión en localStorage
-- La base de datos inicia vacía - ¡sé el primero en añadir un parque!
-
-## 🧪 Testing
-
-### Ejecutar Tests
+### Running Tests
 ```bash
 cd backend
 npm test
 ```
+The **30 automated tests** cover: Authentication, Park CRUD, Ratings, Comments, Geolocation Search, Advanced Filters, and Data Validation.
 
-El proyecto incluye **30 tests automatizados** que cubren:
-- ✅ Autenticación (login, verificación de tokens)
-- ✅ CRUD de parques (crear, leer, actualizar, eliminar)
-- ✅ Sistema de valoraciones
-- ✅ Comentarios y "me gusta"
-- ✅ Búsqueda por geolocalización
-- ✅ Filtros avanzados
-- ✅ Validación de datos
+### API Endpoints
+> 📘 **[View full API documentation in DESIGN.md](./DESIGN.md#restful-api)**
 
-**Cobertura de código:** ~66% (statements, branches, functions, lines)
+**Summary:**
+- `POST /api/auth/login` - Login/Register
+- `GET /api/parks` - List parks (supports advanced filters)
+- `POST /api/parks` - Create park 🔒
+- `POST /api/parks/:id/rate` - Rate park 🔒
+- `POST /api/comments/:parkId` - Add comment 🔒
+- `POST /api/photos/:parkId/main` - Upload main photo 🔒
 
-### Modo Watch (desarrollo)
-```bash
-npm run test:watch
-```
+🔒 = Requires `Authorization: Bearer <token>` header.
 
-## 📡 API Endpoints
+## 🚧 MVP Limitations & Future Roadmap
 
-> 📘 **[Ver documentación completa de API en DESIGN.md](./DESIGN.md#api-restful)** - Incluye todos los endpoints, parámetros, respuestas, códigos de error y ejemplos detallados.
+### MVP Limitations
+1. **File Storage**: Uses JSON files instead of a database.
+2. **Basic Auth**: Email only, no passwords.
+3. **No UI Editing**: Parks can currently only be created via UI (API supports PUT).
+4. **No Moderation**: Content is currently unmoderated.
 
-### Resumen de Endpoints
+### Future Improvements
+- [ ] UI-based editing for existing parks.
+- [ ] Favorites system.
+- [ ] Real database (MongoDB/PostgreSQL).
+- [ ] User profiles with avatars.
+- [ ] Native mobile app (React Native/Flutter).
 
-#### 🔐 Autenticación
-```
-POST   /api/auth/login    - Login/registro con email
-GET    /api/auth/verify   - Verificar validez de token
-```
+## 📄 License & Contribution
 
-#### 🏞️ Parques
-```
-GET    /api/parks              - Listar parques (soporta filtros avanzados)
-GET    /api/parks/:id          - Obtener parque específico
-POST   /api/parks         🔒   - Crear nuevo parque
-PUT    /api/parks/:id     🔒   - Actualizar parque
-DELETE /api/parks/:id     🔒   - Eliminar parque
-POST   /api/parks/:id/rate 🔒  - Valorar parque (1-5 estrellas)
-```
+**MIT License** - See LICENSE file for details.
 
-#### 💬 Comentarios
-```
-GET    /api/comments/:parkId                  - Listar comentarios
-POST   /api/comments/:parkId             🔒   - Añadir comentario
-PUT    /api/comments/:parkId/:commentId  🔒   - Editar comentario
-DELETE /api/comments/:parkId/:commentId  🔒   - Eliminar comentario
-POST   /api/comments/:parkId/:commentId/like   🔒 - Dar "me gusta"
-POST   /api/comments/:parkId/:commentId/unlike 🔒 - Quitar "me gusta"
-```
-
-#### 📸 Fotos
-```
-GET    /api/photos/:parkId            - Obtener todas las fotos
-POST   /api/photos/:parkId/main  🔒   - Subir foto principal
-POST   /api/photos/:parkId/gallery 🔒 - Añadir a galería
-DELETE /api/photos/:parkId/gallery/:filename 🔒 - Eliminar foto
-```
-
-🔒 = Requiere header `Authorization: Bearer <token>`
-
-### Filtros Avanzados en GET `/api/parks`
-
-**Parámetros soportados:**
-```
-?search=texto                 - Buscar por nombre/ciudad/dirección
-&lat=40.4168&lng=-3.7038     - Coordenadas para búsqueda por proximidad
-&radius=5                    - Radio en km (requiere lat/lng)
-&elements=swings,slides      - Filtrar por elementos (AND lógico)
-&amenities=restrooms,parking - Filtrar por servicios
-&minRating=4                 - Valoración mínima (1-5)
-&dogsAllowed=true           - Solo parques que permiten perros
-&wheelchairAccessible=true  - Solo parques accesibles
-&sortBy=rating|newest|name|distance - Ordenamiento
-&page=1&limit=50            - Paginación
-```
-
-**Ejemplos de uso:**
-```bash
-# Parques con columpios y toboganes, cerca de una ubicación
-curl "http://localhost:3001/api/parks?elements=swings,slides&lat=40.4168&lng=-3.7038&radius=5"
-
-# Parques accesibles, con baños, valoración mínima 4
-curl "http://localhost:3001/api/parks?wheelchairAccessible=true&amenities=restrooms&minRating=4"
-
-# Buscar "central" en Madrid, ordenar por valoración
-curl "http://localhost:3001/api/parks?search=central&sortBy=rating"
-```
-
-**Response típico:**
-```json
-{
-  "total": 150,
-  "page": 1,
-  "limit": 50,
-  "parks": [
-    {
-      "id": "park_001",
-      "name": "Parque Central",
-      "location": { /* ... */ },
-      "rating": { "average": 4.5, "count": 23 },
-      "elements": { "swings": true, "slides": true },
-      "distance": 1234
-    }
-  ]
-}
-```
-
-## 🎨 Interfaz de Usuario
-
-### Vista Lista
-Muestra todos los parques en tarjetas con:
-- Foto principal o placeholder
-- Nombre y valoración
-- Ubicación
-- Distancia (si hay geolocalización)
-- Elementos destacados
-
-### Vista Mapa
-Mapa interactivo con:
-- Marcadores para cada parque
-- Popup con información básica
-- Botón para ver detalles
-- Marcador de ubicación del usuario
-
-### Detalle de Parque
-Página completa con:
-- Título y valoración
-- Ubicación y horarios
-- Lista completa de elementos
-- Servicios disponibles
-- Información adicional
-- Sistema de valoración
-- Formulario de comentarios
-- Lista de comentarios con "me gusta"
-
-### Formulario Añadir Parque
-Formulario completo con:
-- Información básica (nombre, dirección, coordenadas)
-- Selección de elementos
-- Selección de servicios
-- Información adicional
-- Validación de campos
-
-## 🎯 Casos de Uso
-
-### Como Padre/Madre
-1. Abro la app y busco "parques cerca de mí"
-2. Veo una lista ordenada por distancia
-3. Filtro por "con arenero" y "baños disponibles"
-4. Selecciono el parque más cercano
-5. Leo comentarios de otros padres
-6. Veo que tiene fuente de agua y zona de sombra
-7. Decido ir y luego dejo mi valoración
-
-### Como Visitante de una Ciudad
-1. Busco "parques en Barcelona"
-2. Cambio a vista de mapa
-3. Exploro diferentes zonas
-4. Leo valoraciones y comentarios
-5. Encuentro uno con 4.8 estrellas cerca del hotel
-6. Veo que permite perros (importante para mí)
-7. Marco como favorito (funcionalidad futura)
-
-### Como Contribuidor
-1. Descubro un parque nuevo que no está en la app
-2. Click en "Añadir Parque"
-3. Tomo una foto
-4. Relleno el formulario con todos los detalles
-5. Marco los elementos que tiene
-6. Indico que tiene parking y fuente de agua
-7. Envío y el parque se añade inmediatamente
-
-## 🔧 Tecnologías Utilizadas
-
-### Backend
-- **Node.js** - Entorno de ejecución
-- **Express** - Framework web
-- **Multer** - Subida de archivos
-- **Geolib** - Cálculos geográficos
-- **UUID** - Generación de IDs únicos y tokens
-- **CORS** - Cross-Origin Resource Sharing
-- **Jest** - Framework de testing
-- **Supertest** - Testing de APIs HTTP
-- **Nodemon** - Auto-reload en desarrollo
-
-### Frontend
-- **HTML5** - Estructura
-- **CSS3** - Estilos (Grid, Flexbox)
-- **JavaScript ES6+** - Lógica de aplicación
-- **Leaflet** - Mapas interactivos
-- **Fetch API** - Peticiones HTTP
-- **i18n personalizado** - Sistema de internacionalización (ES/EN)
-- **LocalStorage API** - Persistencia de sesión y preferencias
-
-## 📱 Diseño Responsive
-
-La aplicación está optimizada para:
-- 📱 Móviles (320px - 767px)
-- 📱 Tablets (768px - 1023px)
-- 💻 Desktop (1024px+)
-
-Características responsive:
-- Menú adaptativo
-- Grid flexible de tarjetas
-- Formularios de una columna en móvil
-- Mapa con altura ajustable
-- Botones y textos legibles en todos los tamaños
-
-## 🚧 Limitaciones del MVP
-
-Este es un MVP (Minimum Viable Product) con algunas limitaciones:
-
-1. **Almacenamiento en archivos**: Todo se almacena en archivos JSON (no base de datos)
-2. **Autenticación básica**: Solo email sin contraseña (adecuado para MVP)
-3. **Sin validación de coordenadas**: No verifica que las coordenadas sean válidas
-4. **Sin edición de parques desde UI**: Solo se pueden crear (la API soporta PUT)
-5. **Sin favoritos**: No se pueden marcar parques como favoritos
-6. **Sin notificaciones**: No hay sistema de notificaciones
-7. **Sin moderación**: No hay sistema de moderación de contenidos
-8. **Sin recuperación de cuenta**: Si pierdes tu token, pierdes acceso a tu cuenta
-
-## 🔮 Futuras Mejoras
-
-### Corto Plazo
-- [x] ~~Sistema de autenticación~~ ✅ **Completado**
-- [x] ~~Internacionalización (ES/EN)~~ ✅ **Completado**
-- [x] ~~Testing automatizado~~ ✅ **Completado**
-- [ ] Edición de parques existentes desde UI
-- [ ] Sistema de favoritos
-- [ ] Compartir parques en redes sociales
-- [ ] Subida de fotos desde la interfaz
-- [ ] Recuperación de contraseña/token por email
-
-### Medio Plazo
-- [ ] Base de datos real (MongoDB/PostgreSQL)
-- [ ] Sistema de reportes/moderación
-- [ ] Notificaciones push
-- [ ] Perfil de usuario completo con avatar
-- [ ] Historial de parques visitados
-- [ ] Rutas sugeridas con múltiples parques
-- [ ] Tests de frontend (Jest + Testing Library)
-- [ ] Más idiomas (Francés, Alemán, Portugués)
-
-### Largo Plazo
-- [ ] App móvil nativa (React Native/Flutter)
-- [ ] Verificación de parques por moderadores
-- [ ] Sistema de badges/gamificación
-- [ ] Eventos en parques (meetups, actividades)
-- [ ] Chat entre usuarios
-- [ ] Integración con APIs de clima
-- [ ] Recomendaciones personalizadas con IA
-- [ ] Accesibilidad mejorada (WCAG AAA)
-
-## 📄 Licencia
-
-MIT License - Ver archivo LICENSE para más detalles
-
-## 👥 Contribuir
-
-Este es un proyecto MVP de demostración. Para contribuir:
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📞 Soporte
-
-Para preguntas o problemas:
-- Abre un issue en GitHub
-- Revisa la documentación de la API
-- Consulta los ejemplos de código
+### Contributing
+1. Fork the project.
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit changes (`git commit -m 'Add AmazingFeature'`).
+4. Push to the branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request.
 
 ---
-
-**Hecho con 💚 para la comunidad de familias que buscan los mejores parques para sus hijos**
+**Made with 💚 for the community of families looking for the best parks for their children.**
