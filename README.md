@@ -270,3 +270,13 @@ The **30 automated tests** cover: Authentication, Park CRUD, Ratings, Comments, 
 
 ---
 **Made with 💚 for the community of families looking for the best parks for their children.**
+
+## 🌐 Despliegue
+
+| Entorno | URL | Estado |
+|---|---|---|
+| Producción (frontend, Vercel) | _pendiente de primer deploy_ | 🚧 |
+| Backend (API) | _pendiente — Express; migración a SQLite en curso; necesita host persistente o adaptación serverless_ | 🚧 |
+| Desarrollo local | http://localhost:3000 (frontend, `npm run dev`) + http://localhost:3001 (API, `node server.js` tras `node seed.js`) | ✅ |
+
+> Al desplegar, actualizar esta tabla con las URLs reales y configurar `VITE_API_URL` en el frontend.
