@@ -1,0 +1,195 @@
+/* Parks Social v2 — tema "mañana en el parque": verdes de bosque, crema,
+   sol amarillo, esquinas amables y sombras suaves. Mobile-first. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --bosque: #2E7D32;
+  --bosque-oscuro: #1B5E20;
+  --hoja: #66BB6A;
+  --crema: #FBF7EE;
+  --papel: #FFFFFF;
+  --sol: #FFC93C;
+  --tierra: #6D4C41;
+  --tinta: #263238;
+  --tinta-suave: #607D8B;
+  --linea: #E4DFD3;
+  --radio: 18px;
+  --sombra: 0 4px 14px rgba(38, 50, 56, 0.08);
+  --sombra-hover: 0 10px 24px rgba(38, 50, 56, 0.14);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: var(--crema);
+  color: var(--tinta);
+}
+h1, h2, h3, .display { font-family: 'Baloo 2', 'Nunito', sans-serif; }
+a { color: var(--bosque); }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea {
+  font-family: inherit; font-size: 1rem;
+  border: 2px solid var(--linea); border-radius: 12px;
+  padding: 0.65rem 0.9rem; background: var(--papel); color: var(--tinta);
+  outline: none; width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--hoja); }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 1rem; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.45rem; justify-content: center;
+  border: none; border-radius: 999px; padding: 0.6rem 1.2rem;
+  font-weight: 800; font-size: 0.95rem; transition: all 0.15s ease;
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--bosque); color: #fff; box-shadow: var(--sombra); }
+.btn-primary:hover { background: var(--bosque-oscuro); }
+.btn-sol { background: var(--sol); color: var(--tinta); box-shadow: var(--sombra); }
+.btn-sol:hover { filter: brightness(1.05); }
+.btn-ghost { background: transparent; color: var(--tinta-suave); }
+.btn-ghost:hover { background: rgba(0,0,0,0.05); color: var(--tinta); }
+.btn-sm { padding: 0.4rem 0.85rem; font-size: 0.85rem; }
+
+/* Header */
+.header {
+  position: sticky; top: 0; z-index: 500;
+  background: var(--papel); border-bottom: 1px solid var(--linea);
+  box-shadow: 0 2px 10px rgba(38,50,56,0.05);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 0; }
+.logo { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--bosque-oscuro); text-decoration: none; white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.lang-select { width: auto; padding: 0.35rem 0.5rem; border-radius: 10px; font-size: 0.85rem; }
+
+/* Hero + buscador */
+.hero { padding: 1.6rem 0 0.5rem; }
+.hero h1 { margin: 0 0 0.2rem; font-size: clamp(1.5rem, 4.5vw, 2.3rem); color: var(--bosque-oscuro); }
+.hero p { margin: 0 0 1rem; color: var(--tinta-suave); font-weight: 600; }
+.searchbar { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.searchbar .search-input { flex: 1; min-width: 220px; position: relative; }
+.searchbar .search-input input { padding-left: 2.6rem; }
+.searchbar .search-input svg { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--tinta-suave); }
+
+/* Chips de filtros */
+.chips { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0.9rem 0; }
+.chip {
+  border: 2px solid var(--linea); background: var(--papel); border-radius: 999px;
+  padding: 0.35rem 0.85rem; font-size: 0.85rem; font-weight: 700; color: var(--tinta-suave);
+  transition: all 0.15s ease;
+}
+.chip:hover { border-color: var(--hoja); color: var(--tinta); }
+.chip.activa { background: var(--bosque); border-color: var(--bosque); color: #fff; }
+.chip.sol { background: var(--sol); border-color: var(--sol); color: var(--tinta); }
+
+/* Grid de tarjetas */
+.parks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem; padding-bottom: 2.5rem; }
+.park-card {
+  background: var(--papel); border-radius: var(--radio); overflow: hidden;
+  box-shadow: var(--sombra); text-decoration: none; color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex; flex-direction: column;
+}
+.park-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-hover); }
+.park-cover {
+  height: 150px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #A5D6A7, #66BB6A); font-size: 3.2rem;
+  background-size: cover; background-position: center; position: relative;
+}
+.park-cover .distancia {
+  position: absolute; bottom: 8px; right: 10px; background: rgba(255,255,255,0.92);
+  border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.75rem; font-weight: 800; color: var(--bosque-oscuro);
+}
+.park-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.park-body h3 { margin: 0; font-size: 1.1rem; color: var(--tinta); }
+.park-city { font-size: 0.8rem; color: var(--tinta-suave); font-weight: 700; }
+.park-desc { font-size: 0.85rem; color: var(--tinta-suave); margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.park-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.4rem; }
+.tag { background: var(--crema); border: 1px solid var(--linea); border-radius: 8px; padding: 0.1rem 0.45rem; font-size: 0.72rem; font-weight: 700; }
+
+/* Estrellas */
+.stars { display: inline-flex; gap: 1px; color: var(--sol); }
+.stars .off { color: var(--linea); }
+.rating-row { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; color: var(--tinta-suave); }
+
+/* Mapa */
+.map-wrap { height: calc(100vh - 210px); min-height: 420px; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); margin-bottom: 2rem; }
+.leaflet-container { height: 100%; width: 100%; }
+.map-popup h4 { margin: 0 0 4px; }
+.map-popup a { font-weight: 800; }
+
+/* Panel de filtros */
+.filters-panel {
+  background: var(--papel); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 1rem 1.1rem; margin-bottom: 1.1rem;
+}
+.filters-panel h4 { margin: 0.4rem 0 0.5rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-suave); }
+
+/* Detalle */
+.detail-hero {
+  border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra);
+  background: linear-gradient(135deg, #A5D6A7, #66BB6A);
+  min-height: 200px; display: flex; align-items: flex-end;
+  background-size: cover; background-position: center;
+}
+.detail-hero-inner {
+  width: 100%; padding: 1.2rem; color: #fff;
+  background: linear-gradient(transparent, rgba(20, 40, 20, 0.75));
+}
+.detail-hero h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); text-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+.detail-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin: 1.1rem 0 2.5rem; }
+@media (min-width: 900px) { .detail-grid { grid-template-columns: 2fr 1fr; } }
+.panel { background: var(--papel); border-radius: var(--radio); box-shadow: var(--sombra); padding: 1.1rem 1.2rem; }
+.panel h3 { margin: 0 0 0.7rem; color: var(--bosque-oscuro); }
+.feature-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.feature { background: var(--crema); border: 1px solid var(--linea); border-radius: 10px; padding: 0.3rem 0.6rem; font-size: 0.82rem; font-weight: 700; }
+.feature.no { opacity: 0.35; text-decoration: line-through; }
+
+/* Comentarios y tablón */
+.comment { border-top: 1px solid var(--linea); padding: 0.7rem 0; }
+.comment .quien { font-weight: 800; font-size: 0.85rem; }
+.comment .cuando { color: var(--tinta-suave); font-size: 0.72rem; margin-left: 0.4rem; }
+.comment p { margin: 0.25rem 0 0.35rem; font-size: 0.92rem; }
+.like-btn { background: none; border: none; color: var(--tinta-suave); font-weight: 700; font-size: 0.8rem; display: inline-flex; gap: 0.25rem; align-items: center; }
+.like-btn:hover { color: #E91E63; }
+.bulletin-item { background: #FFF9E6; border: 1px solid #F5E3A3; border-radius: 12px; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; }
+
+/* Modal */
+.modal-fondo { position: fixed; inset: 0; z-index: 900; background: rgba(20, 30, 20, 0.55); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal {
+  background: var(--papel); border-radius: 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  width: 100%; max-width: 420px; padding: 1.6rem; position: relative;
+}
+.modal h2 { margin: 0 0 0.3rem; color: var(--bosque-oscuro); }
+.modal .cerrar { position: absolute; top: 0.9rem; right: 0.9rem; background: none; border: none; color: var(--tinta-suave); }
+
+/* Formulario nuevo parque */
+.form-grid { display: grid; gap: 0.9rem; }
+.form-grid label { font-weight: 800; font-size: 0.85rem; display: block; margin-bottom: 0.25rem; }
+.pick-map { height: 300px; border-radius: 14px; overflow: hidden; border: 2px solid var(--linea); }
+.check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.35rem; }
+.check-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; font-weight: 600; }
+.check-item input { width: auto; }
+
+/* Estados vacíos y spinner */
+.vacio { text-align: center; padding: 3rem 1rem; color: var(--tinta-suave); }
+.vacio .emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+.spinner {
+  width: 38px; height: 38px; margin: 3rem auto; border-radius: 50%;
+  border: 4px solid var(--linea); border-top-color: var(--bosque); animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Toggle lista/mapa flotante en móvil */
+.vista-toggle {
+  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 600;
+  display: flex; background: var(--tinta); border-radius: 999px; padding: 4px; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+.vista-toggle button {
+  border: none; background: transparent; color: #cfd8dc; font-weight: 800;
+  padding: 0.5rem 1.1rem; border-radius: 999px; display: flex; gap: 0.35rem; align-items: center; font-size: 0.9rem;
+}
+.vista-toggle button.activa { background: var(--sol); color: var(--tinta); }
