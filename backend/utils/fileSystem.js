@@ -1,82 +1,107 @@
-const fs = require('fs').promises;
+/**
+ * fileSystem.js — MISMA API pública que la versión de archivos JSON, ahora
+ * respaldada por SQLite (utils/db.js). Las rutas Express no cambian.
+ *
+ * Las funciones siguen siendo async para conservar las firmas originales.
+ * Las fotos siguen viviendo en disco (PHOTOS_DIR): solo los datos migran.
+ */
 const path = require('path');
+const fs = require('fs').promises;
+const { db } = require('./db');
 
 const DATA_DIR = path.join(__dirname, '../data');
-const PARKS_DIR = path.join(DATA_DIR, 'parks');
-const PHOTOS_DIR = path.join(DATA_DIR, 'photos');
-const COMMENTS_DIR = path.join(DATA_DIR, 'comments');
-const BULLETINS_DIR = path.join(DATA_DIR, 'bulletins');
-const INDEX_FILE = path.join(DATA_DIR, 'index.json');
+const PARKS_DIR = path.join(DATA_DIR, 'parks');       // legado (ya no se usa para datos)
+const PHOTOS_DIR = path.join(DATA_DIR, 'photos');     // las fotos SÍ viven aquí
+const COMMENTS_DIR = path.join(DATA_DIR, 'comments'); // legado
+const BULLETINS_DIR = path.join(DATA_DIR, 'bulletins'); // legado
 
-// Leer el índice de parques
+// ---------- índice ----------
+const getMeta = db.prepare('SELECT value FROM meta WHERE key = ?');
+const setMeta = db.prepare('INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
+const listParkIds = db.prepare('SELECT id FROM parks ORDER BY position ASC, rowid ASC');
+
 async function readIndex() {
-  try {
-    const data = await fs.readFile(INDEX_FILE, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    return { parks: [], lastId: 0 };
-  }
+  const lastIdRow = getMeta.get('lastParkId');
+  return {
+    parks: listParkIds.all().map(r => r.id),
+    lastId: lastIdRow ? parseInt(lastIdRow.value, 10) : 0,
+  };
 }
 
-// Escribir el índice de parques
 async function writeIndex(index) {
-  await fs.writeFile(INDEX_FILE, JSON.stringify(index, null, 2));
+  // Solo persiste lastId; la lista de parques vive en la tabla parks
+  setMeta.run('lastParkId', String(index.lastId ?? 0));
 }
 
-// Leer un parque por ID
+// ---------- parques ----------
+const getParkStmt = db.prepare('SELECT data FROM parks WHERE id = ?');
+const upsertParkStmt = db.prepare('INSERT INTO parks (id, data) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data');
+const deleteParkStmt = db.prepare('DELETE FROM parks WHERE id = ?');
+const allParksStmt = db.prepare('SELECT data FROM parks ORDER BY position ASC, rowid ASC');
+
 async function readPark(parkId) {
-  const filePath = path.join(PARKS_DIR, `${parkId}.json`);
-  const data = await fs.readFile(filePath, 'utf-8');
-  return JSON.parse(data);
+  const row = getParkStmt.get(parkId);
+  if (!row) {
+    const err = new Error(`Park not found: ${parkId}`);
+    err.code = 'ENOENT'; // las rutas tratan el "no existe" como el fs original
+    throw err;
+  }
+  return JSON.parse(row.data);
 }
 
-// Escribir un parque
 async function writePark(parkId, parkData) {
-  const filePath = path.join(PARKS_DIR, `${parkId}.json`);
-  await fs.writeFile(filePath, JSON.stringify(parkData, null, 2));
+  upsertParkStmt.run(parkId, JSON.stringify(parkData));
 }
 
-// Eliminar un parque
 async function deletePark(parkId) {
-  const filePath = path.join(PARKS_DIR, `${parkId}.json`);
-  await fs.unlink(filePath);
+  deleteParkStmt.run(parkId);
+  db.prepare('DELETE FROM comments WHERE park_id = ?').run(parkId);
+  db.prepare('DELETE FROM bulletins WHERE park_id = ?').run(parkId);
 }
 
-// Leer todos los parques
 async function readAllParks() {
+  return allParksStmt.all().map(r => JSON.parse(r.data));
+}
+
+async function generateParkId() {
   const index = await readIndex();
-  const parks = [];
-
-  for (const parkId of index.parks) {
-    try {
-      const park = await readPark(parkId);
-      parks.push(park);
-    } catch (error) {
-      console.error(`Error reading park ${parkId}:`, error.message);
-    }
-  }
-
-  return parks;
+  const newId = index.lastId + 1;
+  return `park_${String(newId).padStart(3, '0')}`;
 }
 
-// Leer comentarios de un parque
+// ---------- comentarios ----------
+const getCommentsStmt = db.prepare('SELECT data FROM comments WHERE park_id = ?');
+const upsertCommentsStmt = db.prepare('INSERT INTO comments (park_id, data) VALUES (?, ?) ON CONFLICT(park_id) DO UPDATE SET data = excluded.data');
+
 async function readComments(parkId) {
-  const filePath = path.join(COMMENTS_DIR, `${parkId}_comments.json`);
-  try {
-    const data = await fs.readFile(filePath, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    return { parkId, comments: [] };
-  }
+  const row = getCommentsStmt.get(parkId);
+  return row ? JSON.parse(row.data) : { parkId, comments: [] };
 }
 
-// Escribir comentarios de un parque
 async function writeComments(parkId, commentsData) {
-  const filePath = path.join(COMMENTS_DIR, `${parkId}_comments.json`);
-  await fs.writeFile(filePath, JSON.stringify(commentsData, null, 2));
+  upsertCommentsStmt.run(parkId, JSON.stringify(commentsData));
 }
 
-// Crear directorio para fotos de un parque
+// ---------- tablón ----------
+const getBulletinsStmt = db.prepare('SELECT data FROM bulletins WHERE park_id = ?');
+const upsertBulletinsStmt = db.prepare('INSERT INTO bulletins (park_id, data) VALUES (?, ?) ON CONFLICT(park_id) DO UPDATE SET data = excluded.data');
+
+async function readBulletins(parkId) {
+  const row = getBulletinsStmt.get(parkId);
+  return row ? JSON.parse(row.data) : { parkId, bulletins: [], lastId: 0 };
+}
+
+async function writeBulletins(parkId, bulletinsData) {
+  upsertBulletinsStmt.run(parkId, JSON.stringify(bulletinsData));
+}
+
+async function generateBulletinId(parkId) {
+  const bulletinsData = await readBulletins(parkId);
+  const newId = bulletinsData.lastId + 1;
+  return `bulletin_${String(newId).padStart(3, '0')}`;
+}
+
+// ---------- fotos (siguen en disco) ----------
 async function createPhotosDirectory(parkId) {
   const dir = path.join(PHOTOS_DIR, parkId);
   try {
@@ -85,37 +110,6 @@ async function createPhotosDirectory(parkId) {
     await fs.mkdir(dir, { recursive: true });
   }
   return dir;
-}
-
-// Generar nuevo ID de parque
-async function generateParkId() {
-  const index = await readIndex();
-  const newId = index.lastId + 1;
-  return `park_${String(newId).padStart(3, '0')}`;
-}
-
-// Leer anuncios del tablón de un parque
-async function readBulletins(parkId) {
-  const filePath = path.join(BULLETINS_DIR, `${parkId}_bulletins.json`);
-  try {
-    const data = await fs.readFile(filePath, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    return { parkId, bulletins: [], lastId: 0 };
-  }
-}
-
-// Escribir anuncios del tablón de un parque
-async function writeBulletins(parkId, bulletinsData) {
-  const filePath = path.join(BULLETINS_DIR, `${parkId}_bulletins.json`);
-  await fs.writeFile(filePath, JSON.stringify(bulletinsData, null, 2));
-}
-
-// Generar nuevo ID de anuncio para un parque
-async function generateBulletinId(parkId) {
-  const bulletinsData = await readBulletins(parkId);
-  const newId = bulletinsData.lastId + 1;
-  return `bulletin_${String(newId).padStart(3, '0')}`;
 }
 
 module.exports = {

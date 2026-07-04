@@ -42,9 +42,11 @@ describe('Parks Social Network API Tests', () => {
   });
 
   afterAll(async () => {
-    // Clean up test data
+    // Con SQLite los tests usan una BD temporal aislada (utils/db.js):
+    // NO se borra data/ — antes este rm destruía la BD/datos reales y
+    // provocaba tests flaky según el orden de ejecución.
     try {
-      await fs.rm(TEST_DATA_DIR, { recursive: true, force: true });
+      await fs.rm(path.join(TEST_DATA_DIR, 'photos'), { recursive: true, force: true });
     } catch (error) {
       console.log('Cleanup error:', error.message);
     }

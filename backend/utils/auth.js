@@ -1,27 +1,24 @@
+/**
+ * auth.js — misma API (loginOrRegister, verifyToken, generateToken), ahora
+ * sobre SQLite (tabla users) en lugar de users.json.
+ */
 const { v4: uuidv4 } = require('uuid');
-const fs = require('fs').promises;
-const path = require('path');
+const { db } = require('./db');
 
-const USERS_FILE = path.join(__dirname, '../data/users.json');
-
-// Leer usuarios
-async function readUsers() {
-  try {
-    const data = await fs.readFile(USERS_FILE, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    return { users: [] };
-  }
-}
-
-// Escribir usuarios
-async function writeUsers(usersData) {
-  await fs.writeFile(USERS_FILE, JSON.stringify(usersData, null, 2));
-}
+const findByEmail = db.prepare('SELECT * FROM users WHERE email = ?');
+const findByToken = db.prepare('SELECT * FROM users WHERE token = ?');
+const insertUser = db.prepare('INSERT INTO users (id, email, token, created_at, last_login) VALUES (?, ?, ?, ?, ?)');
+const refreshToken = db.prepare('UPDATE users SET token = ?, last_login = ? WHERE id = ?');
 
 // Generar token de autenticación
 function generateToken() {
   return uuidv4();
+}
+
+// Validar formato de email
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
 }
 
 // Login o registro con email (sin password)
@@ -30,57 +27,27 @@ async function loginOrRegister(email) {
     throw new Error('Email inválido');
   }
 
-  const usersData = await readUsers();
-  let user = usersData.users.find(u => u.email === email);
+  const now = new Date().toISOString();
+  let user = findByEmail.get(email);
+  const token = generateToken();
 
   if (user) {
-    // Usuario existente - generar nuevo token
-    user.token = generateToken();
-    user.lastLogin = new Date().toISOString();
+    refreshToken.run(token, now, user.id);
+    user = { ...user, token };
   } else {
-    // Nuevo usuario - crear
-    user = {
-      id: uuidv4(),
-      email,
-      token: generateToken(),
-      createdAt: new Date().toISOString(),
-      lastLogin: new Date().toISOString()
-    };
-    usersData.users.push(user);
+    user = { id: uuidv4(), email, token, created_at: now, last_login: now };
+    insertUser.run(user.id, user.email, user.token, user.created_at, user.last_login);
   }
 
-  await writeUsers(usersData);
-
-  return {
-    id: user.id,
-    email: user.email,
-    token: user.token
-  };
+  return { id: user.id, email: user.email, token: user.token };
 }
 
 // Verificar token
 async function verifyToken(token) {
-  if (!token) {
-    return null;
-  }
-
-  const usersData = await readUsers();
-  const user = usersData.users.find(u => u.token === token);
-
-  if (!user) {
-    return null;
-  }
-
-  return {
-    id: user.id,
-    email: user.email
-  };
-}
-
-// Validar formato de email
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+  if (!token) return null;
+  const user = findByToken.get(token);
+  if (!user) return null;
+  return { id: user.id, email: user.email };
 }
 
 module.exports = {
